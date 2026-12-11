@@ -1,13 +1,16 @@
 # ORRERY (on Dinghy): build the packages on GitHub, run the host tests, and on a tag vX.Y publish the release with a build
 # attestation (actions/attest-build-provenance): the Firmware Hub shows "Built from source" for exactly these files.
 # The JieLi toolchain comes from pkgman.jieliapp.com (tools/get_toolchain.sh), the AC79 SDK from gitee.com, as in
-# sloopDX's and OberVave's workflows. Run by hand (workflow_dispatch) for a test build without a release.
+# sloopDX's and OberVave's workflows. A pull request into main gets a test build too, and so does a run by hand
+# (workflow_dispatch): neither releases anything.
 name: release
 
 on:
   push:
     branches: [main]
     tags: ['v*']
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
