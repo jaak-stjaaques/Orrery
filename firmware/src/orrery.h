@@ -453,7 +453,7 @@ static void sky_to_start(void)
     uint32_t front = 0, mask = 0;
     for (uint32_t i = 0; i < np; i++) {
         int32_t d = (int32_t)pl[i].ph;
-        if ((d < 0 ? -(d + 1) : d) < 0x02000000) { if (sky_on) strike(i, front ? Q15 : 28000); front++; mask |= 1u << i; }
+        if ((d < 0 ? -(d + 1) : d) < (int32_t)(QUARTER_TURN >> 5)) { if (sky_on) strike(i, front ? Q15 : 28000); front++; mask |= 1u << i; }
     }
     if (front >= 2u && sky_on) {
         glow = Q15;
