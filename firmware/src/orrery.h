@@ -20,7 +20,7 @@
  *                  and the comet.
  *   THE SPACE      a reverb and a tempo echo, in parallel after the voices. Each planet sounds where it is: as it
  *                  goes round, it moves from left to right and back.
- *   THE LIMITER    last: a DC blocker, a peak limiter, a soft ceiling.
+ *   THE LIMITER    last: a DC blocker, a smooth peak limiter, clean up to a soft shoulder under the ceiling.
  *
  * Every number is an integer (no FPU): pitches in 1/256 semitone (Q8), levels Q15 (32768 = 1.0), the planets' places
  * as a 32-bit phase (2^32 a turn). The control rate is a block of 16 frames; the voices run at the full 44.1 kHz. */
@@ -84,7 +84,8 @@ enum { LS_SINE, LS_TRIANGLE, LS_SQUARE, LS_RANDOM, LFO_SHAPES };
 static const char *const lfo_shape_names[LFO_SHAPES] = {"SINE", "TRIANGLE", "SQUARE", "RANDOM"};
 
 /* the sky */
-static volatile uint32_t sky_on = 1;            /* SEL: the clockwork turns */
+static volatile uint32_t sky_on;                /* SEL: the clockwork turns (not at power-on) */
+static int32_t sun_wake;                        /* the sun is silent until the sky first turns, then fades in */
 static volatile uint32_t sky_reset;             /* the main loop sets it (hold SEL): every planet to its START */
 static volatile uint32_t p_hit;                 /* the main loop: ring these planets now (a bit each) */
 static volatile uint32_t nplanets = 3;          /* PLANETS: how many are in the sky */
@@ -522,7 +523,10 @@ static void sky_block(uint32_t n, int32_t lfo_orbits)
 }
 
 /* ================================================================================================ the block */
-static int32_t out_dc[2], lim_env;
+#define MIX_Q15 12500                           /* the voices' sum into the FX (0.38: five planets and a conjunction fit) */
+#define LIM_T 12500                             /* the limiter's threshold, after LEVEL */
+#define KNEE 13500                              /* clean below; above it a soft shoulder up to 16000 */
+static int32_t out_dc[2], lim_env, lim_g = Q15;
 
 static void orrery_block(int32_t *out, uint32_t frames)
 {
@@ -600,6 +604,8 @@ static void orrery_block(int32_t *out, uint32_t frames)
         voice_t *vs = &vo[V_SUN];
         vs->pitch = sun_pitch;
         int32_t slvl = mul15(sun_lvl, Q15 - 8000 + mul15(glow, 20000) + (lsun >> 2));
+        if (sky_on && sun_wake < Q15) sun_wake += 48;   /* (a quarter of a second) */
+        slvl = mul15(slvl, sun_wake);
         sun_bend += (clampi(sun_bright + mul15(glow, Q15 - sun_bright) + (lsun >> 1), 0, Q15) - sun_bend) >> 3;
         pd_setup(&vb[V_SUN], vs, sun_wave, sun_bend, clampi(slvl, 0, Q15));
 
@@ -632,7 +638,7 @@ static void orrery_block(int32_t *out, uint32_t frames)
                 sl += mul15(y, q->gl);
                 sr += mul15(y, q->gr);
             }
-            int32_t dl = (sl * 3) >> 2, dr = (sr * 3) >> 2;
+            int32_t dl = mul15(sl, MIX_Q15), dr = mul15(sr, MIX_Q15);   /* (the voices into the space: room to ring) */
             int32_t dry = (dl + dr) >> 1;
             /* the reverb */
             int32_t rin = dry >> 2, racc = 0;
@@ -663,11 +669,19 @@ static void orrery_block(int32_t *out, uint32_t frames)
                 int32_t a = o[c] < 0 ? -o[c] : o[c];
                 if (a > pk) pk = a;
             }
-            if (pk > lim_env) lim_env += (pk - lim_env) >> 1; else lim_env -= lim_env >> 12;
-            int32_t lg = lim_env > 12000 ? (int32_t)(393216000u / (uint32_t)lim_env) : Q15;
+            /* the limiter: the peak at once, the gain down in a third of a millisecond and back up slowly, so it
+             * never bends a wave; then clean up to KNEE and a soft shoulder to the ceiling (16000) for what slips by */
+            if (pk > lim_env) lim_env = pk; else lim_env -= lim_env >> 13;
+            int32_t gt = lim_env > LIM_T ? (int32_t)((uint32_t)LIM_T * 32768u / (uint32_t)lim_env) : Q15;
+            lim_g += gt < lim_g ? (gt - lim_g) >> 4 : (gt - lim_g) >> 11;
             for (uint32_t c = 0; c < 2u; c++) {
-                int32_t v = mul15(o[c], lg);
-                out[2u * (b + s) + c] += mul15(softq(v * 2), 16000);
+                int32_t v = mul15(o[c], lim_g), a = v < 0 ? -v : v;
+                if (a > KNEE) {
+                    int32_t e = clampi(a - KNEE, 0, 16383);
+                    a = KNEE + mul15(softq(e << 3), 16000 - KNEE);
+                    v = v < 0 ? -a : a;
+                }
+                out[2u * (b + s) + c] += v;
             }
         }
         /* ---- once in a while: the levels */
@@ -676,7 +690,7 @@ static void orrery_block(int32_t *out, uint32_t frames)
         if (win >= 2048u) {
             win = 0;
             out_lev_pub = lim_env;
-            lim_pub = lim_env > 12000 ? (int32_t)(393216000u / (uint32_t)lim_env) : Q15;
+            lim_pub = lim_g;
         }
     }
 }

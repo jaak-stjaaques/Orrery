@@ -5,6 +5,8 @@
 # encoders: 0 SELECT 1 ALGORITHM 2..5 KNOB1..4 6 PRESETS
 # keys: bit 0 = F3; C4 = bit 7, E4 bit 11, G4 bit 14, C5 bit 19
 900 shot
+# the sky stands still at power-on: SEL starts it
+1000 btn 3
 # five planets in the sky
 1500 enc 3 2
 4300 shot
