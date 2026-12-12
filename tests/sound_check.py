@@ -8,7 +8,8 @@
   POLY      3 AGAINST 4, two planets: they ring on beats 0 3 4 6 8 9 12 of the sky, nothing else
   LINE UP   CLOCKWORK, three planets: the first overtakes the third behind the sun after 1.5 beats; with LINE UP both
             ring there, with LINE UP off nothing does. Holding SEL: every planet back to its start, ringing at once
-  STILL     SEL: the sky stands still (silence once the notes have rung out); SEL again: it turns, the planets ring
+  STILL     power-on: silence (the sky still, the sun quiet) until SEL; SEL: it turns, the sun fades in; SEL: the sky
+            stands still (silence once the notes have rung out); SEL again: it turns, the planets ring
   RINGS     a planet a plain sine (WAVE SAW, DCW 0), the scale and PURE off: rings 16 11 6 1 sound C3 A#3 G#4 F#5;
             the scale on (MAJOR PENT) and PURE: rings 16 14 13 12 sound C3, E3 14 cents flat, G3 2 sharp, A3 16 flat
   COMET     every key, the comet a plain sine, the sky still, the scale and PURE off: the pitch against the key
@@ -110,8 +111,9 @@ PLAIN_OFF = ["400 btn 7", f"420 enc {K3} -1", f"440 enc {K4} -1", "460 btn 8"]  
 # the comet a plain sine: TAIL 0, BRIGHT 0, GLIDE 0, WAVE SAW (with no bend, a sine)
 COMET_SINE = [f"500 enc {E_SEL} 1", f"520 enc {K2} -50", f"540 enc {K3} -50", f"560 enc {K4} -50", f"580 enc {E_ALG} -10",
               "600 btn 8"]
-# the comet alone: the sky still, the comet a sine, the scale and PURE off
-PLAIN = DRY + PLAIN_OFF + COMET_SINE + ["700 btn 3"]
+# the comet alone: the sky still (as at power-on), the comet a sine, the scale and PURE off
+PLAIN = DRY + PLAIN_OFF + COMET_SINE
+GO = ["350 btn 3"]                                   # SEL: the sky starts to turn (it stands still at power-on)
 
 
 def rhythm():
@@ -155,7 +157,11 @@ def lineup():
 
 def still():
     print("STILL")
-    a = run("still", DRY + ["1500 btn 3", "6000 btn 3"], 8000)
+    a = run("wake", ["2000 btn 3"], 5000)            # the first factory sound as it is: the sun, the space
+    asleep, awake = rms(seg(a, 0.2, 1.9)), rms(seg(a, 2.5, 4.9))
+    check(asleep < 30 and awake > 300,
+          f"power-on: silence until SEL (RMS {asleep:.0f}); SEL: the sky turns, the sun hums (RMS {awake:.0f})")
+    a = run("still", DRY + GO + ["1500 btn 3", "6000 btn 3"], 8000)
     on, quiet, again = rms(seg(a, 0.6, 1.5)), rms(seg(a, 4.5, 5.9)), onsets(a, 6.0, 7.9)
     check(on > 300 and quiet < 30 and len(again) >= 2,
           f"turning (RMS {on:.0f}); SEL: the sky stands still, silence (RMS {quiet:.0f}); SEL: it turns again ({len(again)} strikes)")
@@ -169,7 +175,7 @@ def rings():
     for name, pre, moves, want in (
             ("rings_off", PLAIN_OFF, [13, -5, -5, -5], [(48, 0), (58, 0), (68, 0), (78, 0)]),
             ("rings_scale", [], [13, -2, -1, -1], [(48, 0), (52, -14), (55, 2), (57, -16)])):
-        lines, t = DRY + pre + planet_sine, 1500
+        lines, t = DRY + GO + pre + planet_sine, 1500
         for m in moves:
             lines.append(f"{t} enc {K2} {m}")
             t += 1000
@@ -211,7 +217,7 @@ def sounds():
     print("SOUNDS")
     phrase = [0x80, 0x800, 0x4000, 0x80000, 0x4000, 0x200, 0x80]
     for i, name in enumerate(FACTORY):
-        lines = [f"100 enc {E_PRE} {i}"] if i else []
+        lines = ([f"100 enc {E_PRE} {i}"] if i else []) + GO
         t = 2500
         for k in phrase:
             lines += [f"{t} keys {k}"]
@@ -232,7 +238,7 @@ def worst():
              "800 btn 8"]
     for i in range(NPL):
         lines += [f"{850 + i * 20} enc {E_SEL} {-10 if i == 0 else 1}", f"{855 + i * 20} enc {K3} 50"]   # MASS up
-    lines += ["990 btn 8", "1000 btn 10", "1050 btn 10", "1500 keys 0x84880"]
+    lines += ["990 btn 8", "995 btn 3", "1000 btn 10", "1050 btn 10", "1500 keys 0x84880"]
     a = run("worst", lines + ["9000 keys 0"], 14000)
     measure("EVERYTHING", a, 2.0, 9.0)
 

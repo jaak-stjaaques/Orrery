@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.2
+
+- **Cleaner sound**: the voices are mixed lower, with room for five planets and a conjunction, and the limiter is
+  smooth (down in a third of a millisecond, back up slowly) instead of grabbing every peak at once, which bent the
+  waves and made the sound crunch. Below a soft shoulder just under the ceiling the output is clean. Some sounds are a
+  little quieter (up to about 4 dB).
+- **You start it**: at power-on the sky stands still and the sun is silent. Tap **SEL** and the sky turns and the sun
+  fades in.
+
 ## 0.0.1
 
 The first ORRERY, on Dinghy (taken from ROSIN 0.0.1's platform and pages): a clockwork solar system that plays music

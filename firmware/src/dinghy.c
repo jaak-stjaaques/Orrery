@@ -1429,7 +1429,7 @@ static uint16_t title_colour(uint8_t page)
 static void draw_footer(uint8_t page)
 {
     switch (page) {
-    case P_HOME: ui_footer(sky_on ? "SEL: STOP  HOLD SEL: RESTART" : "SEL: THE SKY TURNS AGAIN", sky_on ? C_OFF : C_BRASS); break;
+    case P_HOME: ui_footer(sky_on ? "SEL: STOP  HOLD SEL: RESTART" : "SEL: THE SKY TURNS", sky_on ? C_OFF : C_BRASS); break;
     case P_FX: ui_footer("FROM A ROOM TO A CATHEDRAL", C_OFF); break;
     case P_EDIT:
         ui_footer(sel < NP ? "KEYS TUNE IT  ALGORITHM: WAVE" : "ALGORITHM: ITS WAVE", C_OFF);
@@ -1532,7 +1532,7 @@ static void app_main(void)
     presets_init();
     preset_load(0);
     sound_publish();
-    sky_on = 1;                                 /* (at power-on the sky turns: the planets start to ring) */
+    sky_on = 0;                                 /* (at power-on the sky stands still, and silent: SEL starts it) */
     for (uint32_t i = 0; i < NP; i++) strikes_seen[i] = p_strikes[i];
 
     draw_boot_logo();

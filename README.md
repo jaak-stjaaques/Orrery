@@ -19,8 +19,8 @@ that only come round again after a while, and when one planet **overtakes** anot
 together, louder, and the sun glows. The keys play **a comet** over it all. The sound is **phase distortion**, as in
 Casio's CZ synths. An *orrery*: the brass clockwork model of the planets, turned by a handle.
 
-- **The sky turns at once**: switch it on and it plays. **SEL** stops the clockwork and starts it again; **hold SEL**:
-  every planet back to its start.
+- **You start the sky**: switch it on and it waits, silent, until you tap **SEL**. SEL stops the clockwork and starts it
+  again; **hold SEL**: every planet back to its start.
 - **9 systems** to start from: CLOCKWORK, LAPLACE (each orbit twice the one inside it, like Jupiter's moons), FIBONACCI,
   PRIMES, 3 AGAINST 4, OFFBEAT MOONS, SOLAR, KEPLER (the real sky's rule: it never comes round twice), GREAT YEAR.
 - **Each planet**: ORBIT (1/2 beat to 32 beats, or KEPLER), DISTANCE (16 rings, each the next note of the scale), MASS,

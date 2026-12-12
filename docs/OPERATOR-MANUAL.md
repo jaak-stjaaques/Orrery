@@ -33,7 +33,8 @@ ORRERY is one that **plays music by itself**.
                                                     phase distortion voices ─► SPACE ─► ECHO ─► LIMITER ─► out
 ```
 
-**It plays at once.** Switch the FM-1 on and the sky is already turning. **SEL** stops it and starts it again.
+**You decide when it starts.** Switch the FM-1 on and the sky stands still, silent. Tap **SEL**: it turns, and the sun
+fades in. SEL stops it and starts it again.
 
 ## Why planets make rhythms
 
@@ -51,7 +52,8 @@ You do not need to know any music theory for this; just watch the HOME page.
 
 ## The first minute
 
-1. Switch it on. The sky turns: three planets ring, the sun hums. On HOME you see them go round.
+1. Switch it on: the sky stands still and nothing plays. Tap **SEL**: the sky turns, three planets ring, the sun hums. On
+   HOME you see them go round.
 2. Turn knob 2 (**PLANETS**) up to 5: more planets, more rhythm.
 3. Turn knob 1 (**SYSTEM**): CLOCKWORK, LAPLACE, FIBONACCI... each a different sky. The planets jump back to their
    start.
@@ -72,7 +74,7 @@ You do not need to know any music theory for this; just watch the HOME page.
 | **ARP** | The comet: PATTERN, RATE, RANGE, GATE. ARP again: on / off. **Hold ARP: LATCH**. |
 | **SEQ** | The sequencer (comet notes) and the motion lanes. Hold SEQ: clear the notes. |
 | **GLO** | KEY, SCALE, SCALE ON / OFF, PURE. GLO again: TEMPO, CONCERT, MIDI CH, SYNC. On GLO, the keys choose the KEY. |
-| **SEL** | **The clockwork**: tap it, the sky stands still; tap again, it turns. **Hold it**: every planet back to its START (they ring at once). The SEL light is on while the sky turns, and winks as a planet rings. While recording notes with the transport stopped: a rest. |
+| **SEL** | **The clockwork**: at power-on the sky stands still; tap SEL, it turns; tap again, it stands still. **Hold it**: every planet back to its START (they ring at once). The SEL light is on while the sky turns, and winks as a planet rings. While recording notes with the transport stopped: a rest. |
 | **OCT− / OCT+** | The keys' octave (−2 .. +2): the comet and the ARP. The planets stay where they are. |
 | **PLAY** | Starts and stops the SEQ and the motion lanes. When it starts, every planet goes back to its START, and while it runs the sky keeps to its beats. |
 | **REC** | Records notes into the SEQ, and with PLAY running, knob moves into the motion lanes. Hold REC: clear the motion. |
@@ -273,7 +275,9 @@ A system is a starting point: change any planet afterwards (the name gets a star
 
 ## Safe for your ears
 
-The output goes through a DC blocker, a peak limiter and a soft ceiling at about −6 dB. The sound check
+The voices are mixed with room to spare, then go through a DC blocker and a smooth peak limiter (it turns the level
+down in a third of a millisecond and lets it back up slowly, so it never bends the waves), and the sound stays clean up
+to a soft shoulder just under a ceiling at about −6 dB. The sound check
 (`tests/sound_check.py`) plays everything turned up at once (five heavy planets ringing long, LINE UP, the sun glowing,
 the comet with an arp, the room, the echo, the LFO): the peak stays under the ceiling. The HOME light comes on while the
 limiter is pulling hard, and the level on the sound line turns red.
