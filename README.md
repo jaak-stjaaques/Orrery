@@ -1,7 +1,7 @@
 # ORRERY
 
 <p align="center">
-  <img src="docs/screenshots/boot.png" width="320" alt="ORRERY boot screen: a brass orrery seen a little from above, a golden sun, five rings round it with a planet on each, two of them lined up with the sun; THE PLANETS KEEP THE TIME">
+  <img src="docs/screenshots/boot.png" width="320" alt="ORRERY boot screen: a brass orrery seen a little from above, a golden sun, five rings round it with a planet on each, two of them lined up with the sun; ORRERY">
   <img src="docs/screenshots/home.png" width="320" alt="HOME page: the sun in the middle, five dotted rings, a planet on each, a white line through two planets lined up with the sun; EVERY 12 BEATS; SYSTEM, PLANETS, SPEED, LINE UP">
 </p>
 <p align="center">

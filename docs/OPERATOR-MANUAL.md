@@ -2,7 +2,7 @@
 
 ## The idea in one minute
 
-<p align="center"><img src="screenshots/boot.png" width="320" alt="The boot screen: a brass orrery seen a little from above, a golden sun, five rings round it, a planet on each, two of them lined up with the sun; ORRERY, THE PLANETS KEEP THE TIME"></p>
+<p align="center"><img src="screenshots/boot.png" width="320" alt="The boot screen: a brass orrery seen a little from above, a golden sun, five rings round it, a planet on each, two of them lined up with the sun; ORRERY"></p>
 
 An **orrery** is a clockwork model of the solar system: brass planets on arms, going round a sun, turned by gears.
 ORRERY is one that **plays music by itself**.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.3
+
+- The boot page shows only the orrery and its name: the line "THE PLANETS KEEP THE TIME" is gone (and from the
+  screenshots and the Firmware Hub card).
+
 ## 0.0.2
 
 - **Cleaner sound**: the voices are mixed lower, with room for five planets and a conjunction, and the limiter is
