@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* ORRERY: an FM-1 firmware on Dinghy. A clockwork solar system that plays itself: up to five planets go round a sun,
+/* TELLURION: an FM-1 firmware on Dinghy. A clockwork solar system that plays itself: up to five planets go round a sun,
  * each one rings a note when it passes in front of you. How long a planet takes to go round is its rhythm, how far
  * it is from the sun its note; when one planet overtakes another, both ring together (a conjunction). The keys play
  * a comet of your own across the sky. The sound is phase distortion, as on Casio's CZ synths. The scale comes last.
@@ -19,11 +19,11 @@
  *   PLAY  the transport: the sky starts from its START and keeps to PLAY's beats (and the SEQ plays)
  *   SELECT the EDIT page.  ALGORITHM the WAVE on it.  PRESETS the sounds.  SAVE into a USER slot
  *
- * The files: orrery.h (the sky, the planets, the sun, the comet, phase distortion, the space, the limiter; the audio
+ * The files: tellurion.h (the sky, the planets, the sun, the comet, phase distortion, the space, the limiter; the audio
  * interrupt), scale.h (the scales), this file (the systems, the keys, the sounds, the motion lanes, the pages).
  * platform.c and the kit_*.h are Dinghy's. */
 #include <stdint.h>
-#define APP_NAME "ORRERY"
+#define APP_NAME "TELLURION"
 static void app_idle(void);
 static void clock_rt(uint32_t st);
 #define LCD_IDLE app_idle                       /* while the screen's DMA runs: MIDI in */
@@ -38,7 +38,7 @@ static void clock_rt(uint32_t st);
 #endif
 
 #include "kit_clock.h"
-#include "orrery.h"
+#include "tellurion.h"
 #include "scale.h"
 
 static void live_note(uint32_t on, uint32_t note, uint32_t vel);
@@ -54,7 +54,7 @@ static void midi_cc(uint32_t n, uint32_t v);
 static void app_audio(int32_t *out, uint32_t frames)
 {
     clock_audio(frames);
-    orrery_block(out, frames);
+    tellurion_block(out, frames);
     int32_t vol = midi_vol_q15();
     for (uint32_t i = 0; i < 2u * frames; i++) out[i] = (out[i] * (vol >> 2)) >> 13;
 }
@@ -664,11 +664,11 @@ static void midi_cc(uint32_t n, uint32_t v)
 }
 
 /* -------------------------------------------------------------------------------------------- the screen
- * As LOOPHEADS, BUOY, SWELL, SINEFX, LARSEN, SKIRL, ROSIN (ORRERY takes its pages from ROSIN): IBM Plex Mono, the title and the battery on top, the SOUND
- * LINE under it on every page, a picture, the four knobs numbered underneath, a hint at the bottom. ORRERY's colours:
+ * As LOOPHEADS, BUOY, SWELL, SINEFX, LARSEN, SKIRL, ROSIN (TELLURION takes its pages from ROSIN): IBM Plex Mono, the title and the battery on top, the SOUND
+ * LINE under it on every page, a picture, the four knobs numbered underneath, a hint at the bottom. TELLURION's colours:
  * brass for the instrument, gold for the sun, white for the comet, a colour for each planet. */
 #include "ui_font.h"
-#include "orrery_boot_logo.h"
+#include "tellurion_boot_logo.h"
 
 #define C_BG RGB(17, 21, 29)
 #define C_INK RGB(236, 230, 214)
@@ -1405,7 +1405,7 @@ static uint8_t button_page(uint32_t button)
 static const char *page_title(uint8_t page, char *b)
 {
     switch (page) {
-    case P_HOME: return "ORRERY";
+    case P_HOME: return "TELLURION";
     case P_FX: return "SPACE";
     case P_EDIT: put_str(put_str(b, "EDIT  "), sel_names[sel % EDIT_PAGES]); return b;
     case P_ENV: return "ENV  PLANETS";

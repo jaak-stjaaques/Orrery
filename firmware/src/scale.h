@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* ORRERY's scale stage (from BUOY): the very last thing before a planet, the comet or the sun sounds. BUOY's scales,
- * and one of ORRERY's own: SPHERES, the major scale tuned in pure fifths, as Pythagoras tuned the music of the
+/* TELLURION's scale stage (from BUOY): the very last thing before a planet, the comet or the sun sounds. BUOY's scales,
+ * and one of TELLURION's own: SPHERES, the major scale tuned in pure fifths, as Pythagoras tuned the music of the
  * spheres.
  * The ARP, the SEQ and the keys only deal in "steps" (0 = the root, 1 = the next note of the scale, ...). Here a
  * step becomes a pitch. A change of scale or key (GLO) moves everything at once: recordings, the planets' notes too.

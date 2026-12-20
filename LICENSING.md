@@ -1,24 +1,24 @@
 # Licensing
 
-ORRERY and its Dinghy foundation are free software under the GNU General Public License, version 3 only (`GPL-3.0-only`, full text in
+TELLURION and its Dinghy foundation are free software under the GNU General Public License, version 3 only (`GPL-3.0-only`, full text in
 `LICENSE`). You may use, study, change and share it. If you give someone a firmware built from it, give them its
 complete source under the same licence too.
 
-## ORRERY
+## TELLURION
 
 - The app (`firmware/src/dinghy.c`): the systems, the keys, the sounds, the pages and the sky drawn on them; the sound
-  (`firmware/src/orrery.h`): the sky and its clockwork, the planets, the conjunctions, the sun, the comet, the phase
+  (`firmware/src/tellurion.h`): the sky and its clockwork, the planets, the conjunctions, the sun, the comet, the phase
   distortion voices; `tools/gen_tables.py`, `tools/gen_boot_logo.py`, `tools/make_card.py`, `tests/sound_check.py`, the
   docs and the screens: jaak-stjaaques, written with Claude (Anthropic).
 - From the same author's **ROSIN** (and through it **SKIRL**, **LARSEN**, **SINEFX**, **SWELL**, **LOOPHEADS**,
-  **BUOY**): the 48 scales (`scale.h`, to which ORRERY adds SPHERES), the IBM Plex Mono screen font (`ui_font.h`,
+  **BUOY**): the 48 scales (`scale.h`, to which TELLURION adds SPHERES), the IBM Plex Mono screen font (`ui_font.h`,
   `tools/gen_ui_font.py`), the text drawing over a colour in `gfx.c`, the page layout, the ARP, the SEQ and its motion
   lanes, the reverb, the echo and the limiter, and the main loop's way of drawing only what changed.
-- The ideas it plays with belong to everyone: the orrery (the clockwork model of the sky, named after the Earl of Orrery
+- The ideas it plays with belong to everyone: the tellurion and the orrery (clockwork models of the sky, the orrery named after the Earl of Orrery
   in the 1710s), Kepler's third law (a planet's year grows as its distance to the power 1.5), the Laplace resonance of
   Jupiter's moons, the music of the spheres and Pythagoras' pure fifths, polyrhythm; phase distortion (as in Casio's CZ
   synths); the Schroeder reverb.
-- The boot screen is [a brass orrery seen a little from above](assets/orrery-boot.png) (`assets/logo.png`), drawn by
+- The boot screen is [a brass tellurion seen a little from above](assets/tellurion-boot.png) (`assets/logo.png`), drawn by
   `tools/gen_boot_logo.py`; it replaces Dinghy's logo.
 
 ## Who made what (Dinghy)
@@ -31,7 +31,7 @@ complete source under the same licence too.
 | The update loader's screen: `firmware/loader/ldr_screen.c`, `tests/ldr_screen_test.c` | Copyright (C) 2026 zvenson (from OberVave, the Firmware Hub's look); the idea, a loader that draws, its 5 x 7 letters and the order of things from [Skiff](https://github.com/illuminus5/skiff) by illuminus5, GPL-3.0 |
 | From OberVave: the storage (blobs, slots), `LCD_IDLE`, the SMK-37 wiring of `platform.c`, `store.h`, the pad event queue in `smk_input.h`, `tests/smk_flash_test.c`, `tests/run_tests.sh`, the CI workflow | Copyright (C) 2026 zvenson |
 | From OberVave (0.6): `firmware/src/kit_clock.h` (the MIDI clock lock), `kit_midi.h`, `kit_backup.h`, `kit_link.h`, `kit_mirror.h` and the mirror hooks in `lcd.c`, `MIDI_RT_HOOK` in `usb.c` and `midi_uart.c`; `tests/clock_sync_test.py`, `tests/backup_test.c` | Copyright (C) 2026 zvenson; the backup asked for by dmochen (zvenson/obervave#15) |
-| The wiring `platform.c`, the host mode `tests/`, Dinghy's own docs (`docs/API.md`, `RULES.md`, `SMK37.md`, `MAKE-IT-YOURS.md`); Dinghy's sine app, which SWELL's, SINEFX's, LARSEN's, SKIRL's, ROSIN's and then ORRERY's `dinghy.c` replaced | zvenson |
+| The wiring `platform.c`, the host mode `tests/`, Dinghy's own docs (`docs/API.md`, `RULES.md`, `SMK37.md`, `MAKE-IT-YOURS.md`); Dinghy's sine app, which SWELL's, SINEFX's, LARSEN's, SKIRL's, ROSIN's and then TELLURION's `dinghy.c` replaced | zvenson |
 
 ## Third-party material
 
@@ -45,4 +45,4 @@ complete source under the same licence too.
 ## Trademarks
 
 "Felucca" and "Hügelton Instruments" are names of Hügelton Instruments; "M-VAVE", "FM-1", "SMK-37" and "MKE-P37"
-belong to their owners. ORRERY and Dinghy are not made or endorsed by them.
+belong to their owners. TELLURION and Dinghy are not made or endorsed by them.
