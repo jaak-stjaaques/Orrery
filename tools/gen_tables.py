@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""ORRERY's constant tables, worked out here (the chip has no FPU): firmware/gen/orrery_tables.h
+"""TELLURION's constant tables, worked out here (the chip has no FPU): firmware/gen/tellurion_tables.h
 
   sine1k      one sine cycle, 1024 steps (+1 for the interpolation), Q15
   exp2_q30    2^(i / 768), i = 0..768: one octave in 1/64 semitone steps (Q30), for pitch -> phase step
@@ -51,5 +51,5 @@ table("uint16_t", "kepler_q8", [round(256 * d ** 1.5 / 2) for d in range(17)], 9
 inc0 = 440 * 2 ** (-69 / 12) * 2 ** 32 / FS     # the phase step of MIDI note 0 (8.18 Hz)
 out.append(f"#define INC_NOTE0 {round(inc0)}u        /* MIDI note 0's phase step a frame: 2^32 x 8.1758 / 44100 */")
 out.append("")
-(root / "firmware/gen/orrery_tables.h").write_text("\n".join(out))
-print("firmware/gen/orrery_tables.h")
+(root / "firmware/gen/tellurion_tables.h").write_text("\n".join(out))
+print("firmware/gen/tellurion_tables.h")

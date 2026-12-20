@@ -18,7 +18,7 @@
 #include <stdint.h>
 
 #ifndef STORE_MAGIC
-#define STORE_MAGIC 0x5952524Fu                 /* "ORRY": ORRERY's own (slots: "SLOT") */
+#define STORE_MAGIC 0x5952524Fu                 /* "ORRY": TELLURION's own, from when it was ORRERY (slots: "SLOT") */
 #endif
 #define NBLOB 8u                                /* blobs: one 4 KiB sector each */
 #define NSLOT 8u                                /* slots: SLOT_SECT sectors each, for something bigger (samples, songs) */

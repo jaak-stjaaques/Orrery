@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* ORRERY's sound. Everything here runs in the audio interrupt (or is set up for it by the main loop).
+/* TELLURION's sound. Everything here runs in the audio interrupt (or is set up for it by the main loop).
  *
  *   THE SKY        up to five planets go round a sun. SEL starts and stops the clockwork; hold SEL and every planet
  *                  goes back to its START: they all line up at once. The sky turns at the tempo (SPEED: slower or
@@ -24,7 +24,7 @@
  *
  * Every number is an integer (no FPU): pitches in 1/256 semitone (Q8), levels Q15 (32768 = 1.0), the planets' places
  * as a 32-bit phase (2^32 a turn). The control rate is a block of 16 frames; the voices run at the full 44.1 kHz. */
-#include "orrery_tables.h"
+#include "tellurion_tables.h"
 
 #define SUB 16u
 #define Q15 32767
@@ -528,7 +528,7 @@ static void sky_block(uint32_t n, int32_t lfo_orbits)
 #define KNEE 13500                              /* clean below; above it a soft shoulder up to 16000 */
 static int32_t out_dc[2], lim_env, lim_g = Q15;
 
-static void orrery_block(int32_t *out, uint32_t frames)
+static void tellurion_block(int32_t *out, uint32_t frames)
 {
     /* ---- the events from the main loop */
     while (nq_r != nq_w) {

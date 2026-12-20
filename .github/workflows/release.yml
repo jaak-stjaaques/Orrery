@@ -1,4 +1,4 @@
-# ORRERY (on Dinghy): build the packages on GitHub, run the host tests, and on a tag vX.Y publish the release with a build
+# TELLURION (on Dinghy): build the packages on GitHub, run the host tests, and on a tag vX.Y publish the release with a build
 # attestation (actions/attest-build-provenance): the Firmware Hub shows "Built from source" for exactly these files.
 # The JieLi toolchain comes from pkgman.jieliapp.com (tools/get_toolchain.sh), the AC79 SDK from gitee.com, as in
 # sloopDX's and OberVave's workflows. A pull request into main gets a test build too, and so does a run by hand
@@ -61,14 +61,14 @@ jobs:
           BOARD=smk37 MODEL=elite sh build.sh --release "$V"
           BOARD=smk37 MODEL=mke sh build.sh --release "$V"
           sh build.sh --release "$V"
-          ls -l build/orrery-"$V"*.fwsc
-          (cd build && sha256sum orrery-"$V"*.fwsc > SHA256SUMS)
+          ls -l build/tellurion-"$V"*.fwsc
+          (cd build && sha256sum tellurion-"$V"*.fwsc > SHA256SUMS)
 
       - name: The latest build on the branch `build` (main only; the FM-1 package, replaced each time)
         if: github.ref == 'refs/heads/main'
         run: |
           V=$(sed -n 's/^VERSION = "\([^"]*\)".*/\1/p' tools/build.py)
-          mkdir -p latest && cp build/orrery.fwsc "latest/orrery_$V.fwsc"
+          mkdir -p latest && cp build/tellurion.fwsc "latest/tellurion_$V.fwsc"
           cd latest
           git init -q -b build
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com add .
@@ -77,15 +77,15 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: orrery-fwsc
-          path: build/orrery*.fwsc
+          name: tellurion-fwsc
+          path: build/tellurion*.fwsc
           if-no-files-found: error
 
       - name: Attest the packages (tags only)
         if: github.ref_type == 'tag'
         uses: actions/attest-build-provenance@v2
         with:
-          subject-path: build/orrery-[0-9]*.fwsc
+          subject-path: build/tellurion-[0-9]*.fwsc
 
       - name: Release notes from CHANGELOG.md (tags only)
         if: github.ref_type == 'tag'
@@ -94,13 +94,13 @@ jobs:
           test -s build/NOTES.md || echo "See [CHANGELOG.md](CHANGELOG.md)." > build/NOTES.md
           cat build/NOTES.md
 
-      # (the release builds only, not the dev ones: orrery-smk37.fwsc – no comment inside the block below: it would be part of the pattern)
+      # (the release builds only, not the dev ones: tellurion-smk37.fwsc – no comment inside the block below: it would be part of the pattern)
       - name: Release (tags only)
         if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@v2
         with:
           body_path: build/NOTES.md
           files: |
-            build/orrery-[0-9]*.fwsc
+            build/tellurion-[0-9]*.fwsc
             build/SHA256SUMS
           generate_release_notes: true

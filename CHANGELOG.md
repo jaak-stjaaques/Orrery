@@ -1,8 +1,14 @@
 # Changelog
 
+## 0.0.4
+
+- **ORRERY is now TELLURION** (other FM-1 firmwares are called Orrery). The same instrument and the same logo, with the
+  new name on the boot page, the HOME page, the update screen and the release files (`tellurion-0.0.4.fwsc`). It
+  keeps its FM-1 identity and its saved-sound tag, so it installs over ORRERY and your saved sounds stay.
+
 ## 0.0.3
 
-- The boot page shows only the orrery and its name: the line "THE PLANETS KEEP THE TIME" is gone (and from the
+- The boot page shows only the tellurion and its name: the line "THE PLANETS KEEP THE TIME" is gone (and from the
   screenshots and the Firmware Hub card).
 
 ## 0.0.2

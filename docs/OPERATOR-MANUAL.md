@@ -1,11 +1,11 @@
-# ORRERY operator manual
+# TELLURION operator manual
 
 ## The idea in one minute
 
-<p align="center"><img src="screenshots/boot.png" width="320" alt="The boot screen: a brass orrery seen a little from above, a golden sun, five rings round it, a planet on each, two of them lined up with the sun; ORRERY"></p>
+<p align="center"><img src="screenshots/boot.png" width="320" alt="The boot screen: a brass tellurion seen a little from above, a golden sun, five rings round it, a planet on each, two of them lined up with the sun; TELLURION"></p>
 
-An **orrery** is a clockwork model of the solar system: brass planets on arms, going round a sun, turned by gears.
-ORRERY is one that **plays music by itself**.
+A **tellurion** is a clockwork model of the solar system: brass planets on arms, going round a sun, turned by gears.
+TELLURION is one that **plays music by itself**.
 
 - Up to **five planets** go round a **sun**. Every time a planet passes **in front of you**, it **rings its note**.
 - How long a planet takes to go round (its **ORBIT**) is **its rhythm**. A planet that goes round in 1 beat rings on
@@ -234,7 +234,7 @@ as long as it runs.
 - **The keyboard on GLO chooses the KEY** (on the GLO pages only: the keys play no notes there). The planets retune,
   and the **SEQ and the ARP move with it**, by the nearest way. The footer says how far they moved.
 - **SCALE**: 49 scales. It starts on **MAJOR PENT** (five notes, none of which clash with another: good for a sky that
-  plays by itself). **SPHERES** is ORRERY's own: the major scale tuned the way Pythagoras tuned the "music of the
+  plays by itself). **SPHERES** is TELLURION's own: the major scale tuned the way Pythagoras tuned the "music of the
   spheres", in pure fifths. The rest are the classics, the modes, pentatonics, ragas, maqam-like, Japanese, just
   intonation...
 - **SCALE ON / OFF**: ON, the rings are the scale's notes and every key plays the nearest note of the scale (no wrong
@@ -242,7 +242,7 @@ as long as it runs.
   is.
 - **PURE**: every note tuned as a pure interval against the sun: no beating, a calm sound. OFF: the piano's tuning.
 - **GLO 2**: **TEMPO** (the sky follows it), **CONCERT** (the whole instrument ±50 cents), **MIDI CH**, **SYNC**
-  (AUTO: a MIDI clock leads; INTERNAL: ORRERY's own tempo).
+  (AUTO: a MIDI clock leads; INTERNAL: TELLURION's own tempo).
 
 ## The systems
 
@@ -285,7 +285,7 @@ limiter is pulling hard, and the level on the sound line turns red.
 ## MIDI
 
 Notes in (on MIDI CH) play the comet; the keys go out. **Every planet's note goes out too**, as it rings (a short
-note): plug ORRERY into another synth and the sky plays that as well. **CC 1** (mod wheel): LFO depth. **CC 20**: SPEED.
+note): plug TELLURION into another synth and the sky plays that as well. **CC 1** (mod wheel): LFO depth. **CC 20**: SPEED.
 **CC 21**: LINE UP. **CC 22**: DCW. **CC 23**: RING. **CC 24**: PLANETS. **CC 80**: the sky (64 and up: it turns).
 **CC 81**: every planet back to its start (64 and up). CC 7: the volume. Program change: the sound. Clock in: the tempo
 and the transport (SYNC AUTO).
